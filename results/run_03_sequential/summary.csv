@@ -1,0 +1,2 @@
+mode,requested_threads,actual_threads,seed,samples,features,train_samples,validation_samples,reserved_test_samples,data_fingerprint,budget,completed,failed,makespan_s,worker_utilization,residual_s,best_id,best_validation_accuracy,best_validation_loss
+sequential,4,1,42,6000,20,3600,1200,1200,1830408966033232899,16,16,0,0.52348688799999998,0.9999957515650324,2.2240000000506299e-06,1,0.78333333333333333,0.47857412186675741

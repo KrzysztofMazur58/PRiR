@@ -1,0 +1,2 @@
+mode,requested_threads,actual_threads,seed,samples,features,train_samples,validation_samples,reserved_test_samples,data_fingerprint,budget,completed,failed,makespan_s,worker_utilization,residual_s,best_id,best_validation_accuracy,best_validation_loss
+static,4,4,42,6000,20,3600,1200,1200,1830408966033232899,16,16,0,0.35849827499999998,0.39417135479940596,0.00052052200000002324,1,0.78333333333333333,0.47857412186675741
