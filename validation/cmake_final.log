@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /home/inf1s-22z/mazur.krzysztof/PRIR/D10/completion_20261128/build-cmake
+Test project /home/inf1s-22z/mazur.krzysztof/PRIR/D10/completion_20261128/build-cmake
+    Start 1: model_invariants
+1/3 Test #1: model_invariants .................   Passed    0.01 sec
+    Start 2: openmp_integration
+2/3 Test #2: openmp_integration ...............   Passed    0.44 sec
+    Start 3: backends
+3/3 Test #3: backends .........................   Passed   33.48 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =  33.94 sec

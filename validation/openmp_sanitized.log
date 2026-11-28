@@ -1,0 +1,11 @@
+test_budgets_and_more_workers_than_trials (__main__.IntegrationTests.test_budgets_and_more_workers_than_trials) ... ok
+test_failed_trial_is_recorded_and_excluded_from_selection (__main__.IntegrationTests.test_failed_trial_is_recorded_and_excluded_from_selection) ... ok
+test_invalid_arguments_and_excess_budget (__main__.IntegrationTests.test_invalid_arguments_and_excess_budget) ... ok
+test_invalid_configuration_file (__main__.IntegrationTests.test_invalid_configuration_file) ... ok
+test_reproducible_data_and_seed_control (__main__.IntegrationTests.test_reproducible_data_and_seed_control) ... ok
+test_verifier_detects_wrong_metrics_or_missing_trial (__main__.IntegrationTests.test_verifier_detects_wrong_metrics_or_missing_trial) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.632s
+
+OK

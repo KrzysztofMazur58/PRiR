@@ -1,0 +1,3 @@
+mode=dynamic workers=4 completed=16/16 makespan=0.1472s utilization=98.7650%
+best_id=1 validation_accuracy=0.7833 validation_loss=0.4786
+Test set reserved: 1200 samples; no test evaluation.

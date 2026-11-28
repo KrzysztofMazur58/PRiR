@@ -1,0 +1,3 @@
+mode=static workers=8 completed=16/16 makespan=0.1980s utilization=39.4759%
+best_id=1 validation_accuracy=0.7833 validation_loss=0.4786
+Test set reserved: 1200 samples; no test evaluation.

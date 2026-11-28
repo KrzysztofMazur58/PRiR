@@ -33,7 +33,7 @@ def load_run(directory: Path) -> dict:
     return {"directory": directory, "summary": summary[0], "trials": read_csv(directory / "trials.csv")}
 
 
-def verify_run(run: dict, reference: dict | None = None) -> None:
+def verify_run(run: dict, reference: dict | None = None, tolerance: float = 1e-12) -> None:
     """Check completeness, timing consistency and schedule-independent results."""
     summary, trials = run["summary"], run["trials"]
     budget = int(summary["budget"])
@@ -56,6 +56,13 @@ def verify_run(run: dict, reference: dict | None = None) -> None:
             raise ValueError("Invalid trial duration")
         if not (math.isfinite(accuracy) and math.isfinite(loss) and 0 <= accuracy <= 1 and loss >= 0):
             raise ValueError("Invalid validation metrics")
+        if "compute_s" in trial:
+            compute = float(trial["compute_s"])
+            if not math.isfinite(compute) or compute < 0 or compute > duration + 1e-5:
+                raise ValueError("Invalid compute time")
+            kernel = float(trial["kernel_s"])
+            if not math.isfinite(kernel) or kernel < 0 or kernel > compute + 1e-5:
+                raise ValueError("Invalid CUDA event time")
     # A worker cannot execute two of our serial trials at the same time.
     for worker in range(workers):
         ordered = sorted((t for t in trials if int(t["worker_id"]) == worker), key=lambda t: float(t["start_s"]))
@@ -65,6 +72,12 @@ def verify_run(run: dict, reference: dict | None = None) -> None:
     best = min(trials, key=lambda t: (-float(t["validation_accuracy"]), float(t["validation_loss"]), int(t["id"])))
     if summary["best_id"] != best["id"]:
         raise ValueError("Best configuration does not match validation ranking")
+    for key, trial_key in (("best_validation_accuracy", "validation_accuracy"), ("best_validation_loss", "validation_loss")):
+        if not math.isclose(float(summary[key]), float(best[trial_key]), rel_tol=0, abs_tol=1e-12):
+            raise ValueError("Best summary metrics do not match winning trial")
+    busy = sum(float(t.get("compute_s", t["duration_s"])) for t in trials)
+    if not math.isclose(float(summary["worker_utilization"]), busy / (workers * makespan), abs_tol=1e-8):
+        raise ValueError("Invalid worker utilization")
     if reference is None:
         return
     for key in ("seed", "samples", "features", "train_samples", "validation_samples", "reserved_test_samples", "data_fingerprint", "budget", "best_id"):
@@ -79,7 +92,7 @@ def verify_run(run: dict, reference: dict | None = None) -> None:
             if trial[key] != baseline[key]:
                 raise ValueError(f"Different configuration or status: {key}")
         for key in ("validation_accuracy", "validation_loss"):
-            if not math.isclose(float(trial[key]), float(baseline[key]), rel_tol=0, abs_tol=1e-12):
+            if not math.isclose(float(trial[key]), float(baseline[key]), rel_tol=0, abs_tol=tolerance):
                 raise ValueError(f"Scheduler changed {key} for trial {trial['id']}")
 
 
@@ -209,7 +222,7 @@ table{{width:100%;border-collapse:collapse;font-size:14px}}td,th{{text-align:rig
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, default=ROOT / "build" / "hpo")
-    parser.add_argument("--out", type=Path, default=ROOT / "results")
+    parser.add_argument("--out", type=Path, default=ROOT / "results" / datetime.now(timezone.utc).strftime("openmp_%Y%m%d_%H%M%S"))
     parser.add_argument("--config", type=Path, default=ROOT / "configs" / "demo.csv")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--repeats", type=int, default=5)

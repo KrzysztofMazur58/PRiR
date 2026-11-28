@@ -1,0 +1,5 @@
+========= COMPUTE-SANITIZER
+mode=cuda workers=4 completed=2/2 makespan=0.0044s utilization=25.5793%
+best_id=0 validation_accuracy=0.7750 validation_loss=0.6215
+Test set reserved: 40 samples; no test evaluation.
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,3 @@
+PASS: identical model/data/results to original OpenMP reference
+PASS: 216 runs, 180 measured; winner 1; max CUDA loss difference 1.1102230246251565e-16
+PASS: 7 source files; 3 available executable checksums (absent binaries not checked)

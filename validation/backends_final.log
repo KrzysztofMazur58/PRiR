@@ -1,0 +1,13 @@
+test_cuda_errors_and_shutdown (__main__.BackendTests.test_cuda_errors_and_shutdown) ... ok
+test_cuda_matrix (__main__.BackendTests.test_cuda_matrix) ... ok
+test_cuda_variations (__main__.BackendTests.test_cuda_variations) ... ok
+test_mpi_errors_and_shutdown (__main__.BackendTests.test_mpi_errors_and_shutdown) ... ok
+test_mpi_matrix (__main__.BackendTests.test_mpi_matrix) ... ok
+test_mpi_variations (__main__.BackendTests.test_mpi_variations) ... ok
+test_shuffled_budget_and_split_validation_cpu (__main__.BackendTests.test_shuffled_budget_and_split_validation_cpu) ... ok
+test_verifier_rejects_fabricated_records (__main__.BackendTests.test_verifier_rejects_fabricated_records) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 32.370s
+
+OK
